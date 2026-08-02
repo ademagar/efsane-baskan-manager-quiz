@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Kind of Manager Are You? | Efsane Başkan</title>
+<meta name="description" content="Four questions. One verdict. Find out what kind of club president you really are.">
+<style>
+  :root{
+    --bg:#050a16; --bg2:#0a1426;
+    --card:#0c1526; --card2:#101c33;
+    --line:#22304f;
+    --gold1:#fff2c4; --gold2:#f7d774; --gold3:#c9a13f; --gold4:#8d6415;
+    --text:#e8ecf6; --muted:#8fa3c4;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100dvh; background:
+      radial-gradient(1200px 600px at 50% -10%, #12213f 0%, rgba(5,10,22,0) 60%),
+      radial-gradient(800px 500px at 50% 110%, #0e1c33 0%, rgba(5,10,22,0) 60%),
+      #050a16;
+    color:var(--text);
+    font-family:"Bahnschrift","Segoe UI",Roboto,-apple-system,Helvetica,Arial,sans-serif;
+    display:flex; align-items:flex-start; justify-content:center;
+    padding:28px 16px 56px;
+  }
+  .app{width:100%;max-width:520px;}
+
+  /* ---------- header ---------- */
+  .kicker{
+    display:block; margin:0 auto 18px; width:max-content; max-width:100%;
+    padding:9px 20px; border:1.5px solid transparent; border-radius:999px;
+    background:linear-gradient(var(--card),var(--card)) padding-box,
+               linear-gradient(90deg,var(--gold4),var(--gold2),var(--gold4)) border-box;
+    font-size:12px; letter-spacing:.22em; color:#f2dda0; text-transform:uppercase;
+  }
+  h1{
+    margin:0 0 8px; text-align:center; line-height:.98;
+    font-family:"Arial Black",Impact,sans-serif; font-weight:900;
+    font-size:clamp(30px,8.6vw,46px); letter-spacing:-.01em;
+    background:linear-gradient(180deg,var(--gold1) 0%,var(--gold2) 30%,var(--gold3) 62%,var(--gold2) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 22px rgba(247,215,116,.20));
+  }
+  .sub{margin:0 0 22px;text-align:center;color:var(--muted);font-size:14px;letter-spacing:.04em;}
+
+  /* ---------- progress ---------- */
+  .steps{display:flex;gap:8px;justify-content:center;margin-bottom:10px;}
+  .dot{width:9px;height:9px;border-radius:50%;background:#22304f;transition:.25s;}
+  .dot.on{background:var(--gold2);box-shadow:0 0 10px rgba(247,215,116,.8);}
+  .stepno{text-align:center;font-size:11px;letter-spacing:.24em;color:var(--gold2);
+          text-transform:uppercase;margin-bottom:18px;}
+
+  /* ---------- card ---------- */
+  .card{
+    border:1px solid var(--line); border-radius:18px; padding:22px 18px 20px;
+    background:linear-gradient(180deg,rgba(20,32,56,.9),rgba(10,18,33,.9));
+    box-shadow:0 20px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .q{font-size:20px;line-height:1.3;margin:0 0 18px;font-weight:600;}
+  .q span{color:var(--gold2);}
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;
+    margin-bottom:10px;padding:14px 14px;border-radius:12px;
+    border:1px solid var(--line); background:var(--card);
+    color:var(--text);font:inherit;font-size:15px;line-height:1.35;
+    transition:transform .12s ease, border-color .18s, background .18s;
+  }
+  .opt:hover{border-color:var(--gold3);background:var(--card2);transform:translateY(-1px);}
+  .opt:active{transform:scale(.99);}
+  .opt .ico{flex:0 0 34px;height:34px;border-radius:9px;display:grid;place-items:center;
+            background:#091223;border:1px solid var(--line);font-size:17px;}
+  .opt b{display:block;font-weight:600;}
+  .opt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;letter-spacing:.02em;}
+
+  .back{margin:14px auto 0;display:block;background:none;border:0;color:var(--muted);
+        font:inherit;font-size:13px;cursor:pointer;letter-spacing:.06em;}
+  .back:hover{color:var(--gold2);}
+
+  /* ---------- result ---------- */
+  .persona{text-align:center;}
+  .crest{
+    width:92px;height:92px;margin:2px auto 14px;border-radius:22px;display:grid;place-items:center;
+    font-size:42px; border:2px solid transparent;
+    background:linear-gradient(#0b1426,#0b1426) padding-box,
+               linear-gradient(160deg,var(--gold2),var(--gold4)) border-box;
+    box-shadow:0 0 40px rgba(247,215,116,.22);
+  }
+  .ptitle{
+    font-family:"Arial Black",Impact,sans-serif;font-weight:900;
+    font-size:clamp(26px,7.4vw,36px);line-height:1;margin:0 0 6px;
+    background:linear-gradient(180deg,var(--gold1),var(--gold2) 40%,var(--gold3));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .ptr{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+  .pdesc{font-size:15px;line-height:1.55;color:#cfd8ea;margin:0 0 18px;}
+  .traits{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px;}
+  .traits span{font-size:12px;letter-spacing:.08em;padding:6px 11px;border-radius:999px;
+               border:1px solid var(--line);background:#091223;color:#c7d2e6;}
+  .bars{text-align:left;margin:0 0 20px;}
+  .bar{margin-bottom:10px;}
+  .bar em{font-style:normal;font-size:12px;letter-spacing:.14em;color:var(--muted);
+          display:flex;justify-content:space-between;margin-bottom:5px;text-transform:uppercase;}
+  .track{height:7px;border-radius:99px;background:#16223c;overflow:hidden;}
+  .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold4),var(--gold2));
+        width:0;transition:width .9s cubic-bezier(.2,.7,.2,1);}
+  .verdict{border-top:1px solid var(--line);padding-top:16px;margin-top:4px;
+           font-size:14px;line-height:1.5;color:#c2cde2;}
+  .verdict b{color:var(--gold2);}
+
+  .btnrow{display:flex;gap:10px;margin-top:18px;}
+  .btn{
+    flex:1;padding:14px 12px;border-radius:12px;cursor:pointer;font:inherit;font-size:14.5px;
+    letter-spacing:.06em;border:1px solid var(--line);background:var(--card);color:var(--text);
+    transition:.18s;
+  }
+  .btn:hover{border-color:var(--gold3);background:var(--card2);}
+  .btn.primary{
+    border-color:transparent;color:#22190a;font-weight:700;
+    background:linear-gradient(180deg,var(--gold1),var(--gold2) 45%,var(--gold3));
+  }
+  .btn.primary:hover{filter:brightness(1.07);}
+
+  footer{margin-top:22px;text-align:center;font-size:11.5px;color:#5d6c88;letter-spacing:.06em;line-height:1.6;}
+  .fade{animation:fade .32s ease both;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none}.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <span class="kicker">Efsane Başkan · Boardroom Test</span>
+  <h1>WHAT KIND OF<br>MANAGER ARE YOU?</h1>
+  <p class="sub">Four questions. One verdict. No takebacks.</p>
+
+  <div id="progress">
+    <div class="steps" id="dots"></div>
+    <div class="stepno" id="stepno"></div>
+  </div>
+
+  <div class="card" id="card"></div>
+
+  <footer>
+    Unofficial fan-style concept built for the No Surrender Studio case study.<br>
+    Efsane Başkan — No Surrender Yazılım ve Ticaret A.Ş.
+  </footer>
+</div>
+
+<script>
+const PERSONAS = {
+  tactician: {
+    name:"THE TACTICIAN", icon:"♟", tag:"The one who wins before kick-off",
+    desc:"You don't watch matches, you audit them. You'd rather beat a stronger squad with the right shape than buy your way past them — and when you lose, you already know which instruction cost you.",
+    traits:["Reads the opponent","Mid-match adjustments","Trusts the sim"],
+    verdict:"Your danger: over-tinkering. Sometimes the 4-3-3 was fine and the striker just had a bad night."
+  },
+  architect: {
+    name:"THE ARCHITECT", icon:"🏗", tag:"Building an empire, brick by brick",
+    desc:"The squad is a detail; the club is the project. Facilities, income, upgrade timers — you're playing a longer game than everyone in your league, and by month three the gap is unfair.",
+    traits:["Long-term thinker","Economy first","Never idle timers"],
+    verdict:"Your danger: a beautiful stadium and a mid-table team. Remember to spend on the pitch too."
+  },
+  chaos: {
+    name:"THE CHAOS AGENT", icon:"🔥", tag:"Nobody knows what happens next. Including you",
+    desc:"All-out attack at 2-0 down in the 88th minute. Four strikers because why not. You lose spectacularly and win even more spectacularly, and the general channel loves you for it.",
+    traits:["High risk","Zero regrets","Highlight-reel scorelines"],
+    verdict:"Your danger: goal difference. It remembers everything."
+  },
+  oldschool: {
+    name:"THE OLD-SCHOOL BOSS", icon:"🎩", tag:"4-4-2 and a firm handshake",
+    desc:"Loyalty, discipline, and a shape that worked long before anyone used the word 'meta'. You back your players through bad runs and you're usually proven right by the end of the season.",
+    traits:["Consistent XI","Backs the squad","Unbothered by trends"],
+    verdict:"Your danger: the meta moves. Every few seasons, even you have to read the patch notes."
+  },
+  dealmaker: {
+    name:"THE DEALMAKER", icon:"🤝", tag:"Every player has a price",
+    desc:"You manage the market, not the match. Buy low, develop, sell high, reinvest — your squad list looks different every week and somehow your balance keeps going up.",
+    traits:["Market instinct","Ruthless with favourites","Always mid-negotiation"],
+    verdict:"Your danger: a squad of strangers. Chemistry doesn't show up on a price tag."
+  }
+};
+
+const QUESTIONS = [
+  {
+    q:"It's Sunday night. Your league match is in <span>10 minutes</span>. What are you actually doing?",
+    opts:[
+      {ico:"📋", t:"Studying the opponent's last three line-ups", s:"Then picking a shape to counter it", k:"tactician"},
+      {ico:"🏟", t:"Collecting income and starting one more upgrade", s:"The timer waits for no one", k:"architect"},
+      {ico:"📈", t:"Refreshing the transfer market one last time", s:"There's always a bargain at the deadline", k:"dealmaker"},
+      {ico:"☕", t:"Nothing. Same XI as last week", s:"They know what they're doing", k:"oldschool"}
+    ]
+  },
+  {
+    q:"Favourite formation — <span>honest answer</span>.",
+    opts:[
+      {ico:"🧠", t:"Whatever beats what they're playing", s:"The formation is a variable, not an identity", k:"tactician"},
+      {ico:"⚔", t:"4-2-4. Attack is the only plan", s:"Defending is a personal choice", k:"chaos"},
+      {ico:"🛡", t:"4-4-2. It has never let me down", s:"Two banks of four, no arguments", k:"oldschool"},
+      {ico:"💠", t:"Whichever one my best signings fit into", s:"You build the shape around the assets", k:"dealmaker"}
+    ]
+  },
+  {
+    q:"You're <span>1-0 up in the 78th</span>. The board is watching.",
+    opts:[
+      {ico:"🔒", t:"Drop the line, kill the game", s:"Three points is three points", k:"oldschool"},
+      {ico:"🎯", t:"Switch to counter and hit the space behind", s:"They have to come out now", k:"tactician"},
+      {ico:"🚀", t:"Push up. Second goal or nothing", s:"Goal difference is a trophy too", k:"chaos"},
+      {ico:"📊", t:"Rest the player I'm listing tomorrow", s:"Don't risk the valuation", k:"dealmaker"}
+    ]
+  },
+  {
+    q:"You've got one big budget left this season. <span>Where does it go?</span>",
+    opts:[
+      {ico:"⭐", t:"One superstar signing. Statement window", s:"Win now, worry later", k:"dealmaker"},
+      {ico:"🌱", t:"Youth academy and training facilities", s:"I'd rather grow them than buy them", k:"architect"},
+      {ico:"🏗", t:"Stadium expansion. More fans, more income", s:"Every season after this one gets easier", k:"architect"},
+      {ico:"🎲", t:"Split it across five wildcards and see what happens", s:"One of them will be a legend", k:"chaos"}
+    ]
+  }
+];
+
+const KEYS = ["tactician","architect","chaos","oldschool","dealmaker"];
+const LABEL = {tactician:"Tactics",architect:"Club building",chaos:"Risk appetite",oldschool:"Old-school",dealmaker:"Market"};
+
+let step = 0;
+const scores = {tactician:0,architect:0,chaos:0,oldschool:0,dealmaker:0};
+const picked = [];
+
+const card = document.getElementById("card");
+const dots = document.getElementById("dots");
+const stepno = document.getElementById("stepno");
+const progress = document.getElementById("progress");
+
+function drawProgress(){
+  dots.innerHTML = QUESTIONS.map((_,i)=>`<div class="dot ${i<=step?'on':''}"></div>`).join("");
+  stepno.textContent = `Question ${step+1} of ${QUESTIONS.length}`;
+}
+
+function renderQuestion(){
+  progress.style.display = "";
+  drawProgress();
+  const q = QUESTIONS[step];
+  card.className = "card fade";
+  card.innerHTML =
+    `<p class="q">${q.q}</p>` +
+    q.opts.map((o,i)=>
+      `<button class="opt" data-i="${i}">
+         <span class="ico">${o.ico}</span>
+         <span><b>${o.t}</b><small>${o.s}</small></span>
+       </button>`).join("") +
+    (step>0 ? `<button class="back" id="back">← previous question</button>` : "");
+
+  card.querySelectorAll(".opt").forEach(btn=>{
+    btn.onclick = ()=>{
+      const o = QUESTIONS[step].opts[+btn.dataset.i];
+      scores[o.k] += 1;
+      picked.push(o.k);
+      step++;
+      step < QUESTIONS.length ? renderQuestion() : renderResult();
+    };
+  });
+  const back = document.getElementById("back");
+  if (back) back.onclick = ()=>{ step--; scores[picked.pop()] -= 1; renderQuestion(); };
+}
+
+function renderResult(){
+  progress.style.display = "none";
+  // winner = highest score; ties break toward the earliest pick, so the first
+  // instinct wins rather than the alphabet.
+  let best = picked[0];
+  KEYS.forEach(k=>{ if (scores[k] > scores[best]) best = k; });
+  const p = PERSONAS[best];
+  const max = Math.max(1, ...KEYS.map(k=>scores[k]));
+
+  card.className = "card fade";
+  card.innerHTML = `
+    <div class="persona">
+      <div class="crest">${p.icon}</div>
+      <h2 class="ptitle">${p.name}</h2>
+      <div class="ptr">${p.tag}</div>
+      <p class="pdesc">${p.desc}</p>
+      <div class="traits">${p.traits.map(t=>`<span>${t}</span>`).join("")}</div>
+      <div class="bars">
+        ${KEYS.map(k=>`
+          <div class="bar">
+            <em><span>${LABEL[k]}</span><span>${scores[k]}/4</span></em>
+            <div class="track"><div class="fill" data-w="${Math.round(scores[k]/max*100)}"></div></div>
+          </div>`).join("")}
+      </div>
+      <p class="verdict"><b>Board note:</b> ${p.verdict}</p>
+      <div class="btnrow">
+        <button class="btn" id="again">Try again</button>
+        <button class="btn primary" id="share">Copy my result</button>
+      </div>
+    </div>`;
+
+  requestAnimationFrame(()=>{
+    card.querySelectorAll(".fill").forEach(f=> f.style.width = f.dataset.w + "%");
+  });
+
+  document.getElementById("again").onclick = ()=>{
+    step = 0; picked.length = 0; KEYS.forEach(k=>scores[k]=0); renderQuestion();
+  };
+  document.getElementById("share").onclick = async (e)=>{
+    const text = `I'm ${p.name} — ${p.tag}. What kind of Efsane Başkan manager are you? ${location.href}`;
+    try{ await navigator.clipboard.writeText(text); e.target.textContent = "Copied ✓"; }
+    catch{ e.target.textContent = p.name; }
+    setTimeout(()=> e.target.textContent = "Copy my result", 1800);
+  };
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
